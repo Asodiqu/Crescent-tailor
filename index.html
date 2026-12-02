@@ -334,3 +334,26 @@
       <a href="#home">Back to top ↑</a>
     </div>
   </footer>
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', function () {
+    navLinks.classList.toggle('open');
+
+    const isOpen = navLinks.classList.contains('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+
+    menuToggle.innerHTML = isOpen ? '✕' : '☰';
+  });
+
+  // Close menu after clicking a navigation link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.innerHTML = '☰';
+    });
+  });
+</script>
+</body>
