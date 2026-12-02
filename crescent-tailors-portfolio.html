@@ -168,7 +168,7 @@
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Crescent Tailors home">
-        <span class="brand-mark"><img src="Screenshot_20261202-075813.jpg"></span>
+        <span class="brand-mark">C</span>
         <span>CRESCENT TAILORS<small>INSTITUTIONAL GARMENT PRODUCTION</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -296,32 +296,4 @@
             <div class="contact-item"><small>Email</small><strong>yourbusiness@email.com</strong></div>
             <div class="contact-item"><small>Location</small><strong>Add your business address</strong></div>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <strong>CRESCENT TAILORS</strong>
-      <span>Institutional garment production · © <span id="year"></span> All rights reserved.</span>
-      <a href="#home">Back to top ↑</a>
-    </div>
-  </footer>
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+      
