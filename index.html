@@ -89,6 +89,25 @@
     .project-image img { transition: transform .5s; }
     .project:hover .project-image img { transform: scale(1.04); }
     .project-image:after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.28)); pointer-events: none; }
+    /* Project 01 image gallery only */
+    .project-gallery {
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px;
+      background: #e8e4db;
+    }
+    .project-gallery:after { display: none; }
+    .project-gallery img {
+      height: 190px;
+      min-width: 0;
+      border-radius: 10px;
+    }
+    .project-gallery img:first-child {
+      grid-column: 1 / -1;
+      height: 270px;
+    }
     .project-number { position: absolute; z-index: 1; left: 22px; top: 20px; background: rgba(255,255,255,.93); color: var(--green); border-radius: 99px; padding: 7px 12px; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
     .project-body { padding: 27px 28px 30px; }
     .project-body h3 { color: var(--green); font-family: Georgia, serif; font-size: 27px; font-weight: 500; margin-bottom: 10px; }
@@ -149,6 +168,9 @@
       .section-head p { margin-top: 18px; }
       .project-grid { grid-template-columns: 1fr; gap: 20px; }
       .project-image { height: 260px; }
+      .project-gallery { height: auto; }
+      .project-gallery img { height: 145px; }
+      .project-gallery img:first-child { height: 210px; }
       .project-body { padding: 23px; }
       .school-list { grid-template-columns: repeat(2, 1fr); }
       .school { min-height: 125px; padding: 17px; }
@@ -222,8 +244,12 @@
         </div>
         <div class="project-grid">
           <article class="project">
-            <div class="project-image">
+            <div class="project-image project-gallery">
               <img src="IMG-20261201-WA0068.jpg" alt="Students wearing coordinated school uniforms">
+              <img src="school-uniform-2.jpg" alt="Islamic school uniform project photo 2">
+              <img src="school-uniform-3.jpg" alt="Islamic school uniform project photo 3">
+              <img src="school-uniform-4.jpg" alt="Islamic school uniform project photo 4">
+              <img src="school-uniform-5.jpg" alt="Islamic school uniform project photo 5">
               <span class="project-number">PROJECT 01</span>
             </div>
             <div class="project-body">
@@ -287,41 +313,4 @@
           <div>
             <div class="section-kicker">Let's work together</div>
             <h2>Have a uniform project in mind?</h2>
-            <p>Tell us about your institution, the garments you need and your estimated quantity. We would be happy to discuss how we can help.</p>
-            <a class="btn" href="https://wa.me/2348100119063" target="_blank" rel="noopener">Contact us on WhatsApp ↗</a>
-          </div>
-          <div class="contact-details">
-            <div class="contact-item"><small>Business</small><strong>Crescent Tailors</strong></div>
-            <div class="contact-item"><small>Phone / WhatsApp</small><strong>+234 810 011 9063</strong></div>
-            <div class="contact-item"><small>Email</small><strong>crescenttailors1@gmail.com</strong></div>
-            <div class="contact-item"><small>Location</small><strong>No 66 Sabo line isale Opo-Malu junction Ilorin Kwara state</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <strong>CRESCENT TAILORS</strong>
-      <span>Institutional garment production · © <span id="year"></span> All rights reserved.</span>
-      <a href="#home">Back to top ↑</a>
-    </div>
-  </footer>
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+            <p>Tell us about your institution, the garments you need and your estimated quantity. We would be
